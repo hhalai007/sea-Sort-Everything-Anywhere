@@ -1,0 +1,1 @@
+{"type":"result","subtype":"success","is_error":false,"result":"```json\n{\"items\":[{\"id\":0,\"category\":\"PDFs\",\"action\":\"move\",\"confidence\":0.9,\"rationale\":\"pdf\"},{\"id\":1,\"category\":\"Images\",\"action\":\"move\",\"confidence\":0.9,\"rationale\":\"img\"}]}\n```"}

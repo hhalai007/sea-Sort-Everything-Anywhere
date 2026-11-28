@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI File Sorter</title>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/css/review.css" id="review-css">
+  <link rel="stylesheet" href="/css/scan.css">
+  <link rel="stylesheet" href="/css/history.css">
+  <link rel="stylesheet" href="/css/settings.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1>AI File Sorter</h1>
+    </div>
+    <span class="badge badge-neutral dry-pill">Local - dry run by default</span>
+    <nav aria-label="Main">
+      <a href="#/scan" data-view="scan">Scan</a>
+      <a href="#/review" data-view="review">Review</a>
+      <a href="#/quarantine" data-view="quarantine">Quarantine</a>
+      <a href="#/history" data-view="history">History</a>
+      <a href="#/settings" data-view="settings">Settings</a>
+    </nav>
+    <button type="button" id="theme-toggle" class="secondary btn-sm theme-toggle" data-mode="system"><span id="theme-label">Theme: System</span></button>
+  </header>
+  <div id="banner" class="banner hidden" role="alert"></div>
+  <main id="main" tabindex="-1"></main>
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.db
+*.db-wal
+*.db-shm
+.idea/
+.vscode/
+
+# Local-only working notes and per-machine Claude Code settings (contain personal paths)
+.claude/plans/
+.claude/settings.local.json
+.claude/*.local.*
+.claude/scheduled_tasks.lock
+
+# OS / editor noise and stray files
+Thumbs.db
+desktop.ini
+.DS_Store
+nul
+*.log
+.env
+.env.*

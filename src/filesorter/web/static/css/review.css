@@ -1,0 +1,202 @@
+/* Styles for the Review view (U3). Uses only tokens and shared classes from styles.css;
+   all view-specific classes are prefixed rv-. Self-sufficient: no reliance on the legacy
+   compatibility block in styles.css section 16 (which can be deleted). */
+
+/* ---- header: scan picker ---- */
+.rv-scanpick { max-width: 100%; }
+.rv-field { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.rv-field-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); }
+.rv-scanpick select { max-width: 100%; min-width: 0; }
+.rv-scanpick .rv-field { max-width: 100%; }
+
+/* ---- sticky filter bar ---- */
+.rv-filterbar {
+  padding: var(--sp-2) var(--sp-3); margin-bottom: var(--sp-3);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+}
+.rv-filters { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: flex-end; }
+.rv-field-search { flex: 1 1 200px; }
+.rv-field-search input { width: 100%; }
+.rv-more > summary { cursor: pointer; color: var(--accent); font-size: var(--fs-sm); min-height: 32px; display: flex; align-items: center; }
+.rv-more-body { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); padding-top: var(--sp-2); }
+@media (min-width: 900px) {
+  .rv-more > summary { display: none; }
+  .rv-more-body { padding-top: 0; flex-wrap: nowrap; }
+  .rv-more { display: block; }
+}
+@media (max-width: 899.98px) {
+  .rv-filterbar { position: static; }
+}
+
+/* ---- main card, bulk bar ---- */
+section.card.rv-main { padding: 0; overflow: visible; }
+.rv-bulk {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center;
+  padding: var(--sp-3) var(--sp-4);
+}
+.rv-bulk .rv-count { flex: 1 1 220px; font-size: var(--fs-sm); }
+.rv-bulk-active { background: var(--accent-soft); border-top: 1px solid var(--border-strong); }
+.rv-selected { font-variant-numeric: tabular-nums; }
+.rv-bulk-main, .rv-bulk-filtered { display: inline-flex; flex-wrap: wrap; gap: var(--sp-2); }
+.rv-bulk-filtered { margin-left: auto; }
+
+/* ---- table ---- */
+.rv-tablewrap {
+  overflow: auto; background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+@media (min-width: 900px) {
+  .rv-tablewrap { max-height: calc(100vh - var(--header-h, 56px) - 140px); }
+}
+.rv-tablewrap thead th { position: sticky; top: 0; z-index: 1; box-shadow: 0 1px 0 var(--border); }
+.rv-table td, .rv-table th { vertical-align: top; }
+.rv-table td.rv-file { min-width: 220px; max-width: 360px; }
+.rv-filename { font-weight: 600; overflow-wrap: anywhere; }
+.rv-path { color: var(--text-muted); }
+.rv-rationale { font-size: var(--fs-sm); margin-top: var(--sp-1); }
+.rv-file .badge { margin-top: var(--sp-1); }
+.rv-table input.rv-cat { width: 110px; max-width: 100%; }
+.rv-table select.rv-act { max-width: 120px; }
+.rv-destbox { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
+.rv-table input.rv-dest { flex: 1 1 150px; width: 100%; min-width: 130px; font-family: var(--font-mono); font-size: var(--fs-sm); }
+
+/* confidence: percentage text plus a colour band (never width-based) */
+.rv-conf-high { color: var(--ok-fg); font-weight: 600; }
+.rv-conf-mid { color: var(--warn-fg); font-weight: 600; }
+.rv-conf-low { color: var(--danger-fg); font-weight: 600; }
+
+/* guard badges (focusable) */
+.rv-guards { min-width: 110px; }
+.rv-guard { display: inline-block; margin: 1px 2px 1px 0; }
+.rv-guard .guard-badge { cursor: help; }
+
+/* row tints */
+.rv-table tr.rv-blocked td:first-child { box-shadow: inset 3px 0 0 var(--danger-fg); }
+.rv-table tr.rv-approved td { background: var(--ok-bg); }
+.rv-table tr.rv-rejected td { color: var(--text-muted); }
+.rv-table tr.rv-approved:hover td, .rv-table tr.rv-rejected:hover td { background: var(--surface-3); }
+.rv-table tr.rv-approved.row-selected td, .rv-table tr.rv-rejected.row-selected td,
+.rv-table tr.rv-blocked.row-selected td { background: var(--accent-soft); }
+
+/* bundle groups */
+.rv-group td { background: var(--surface-2); font-weight: 600; border-bottom: 1px solid var(--border); }
+.rv-table tr.rv-group:hover td { background: var(--surface-2); }
+.rv-group-inner { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.rv-group-title::before { content: "\1F4E6"; margin-right: var(--sp-2); }
+.rv-group-inner .rv-actions { margin-left: auto; }
+.rv-table tr.rv-member td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.rv-table tr.rv-member.rv-blocked td:first-child { box-shadow: inset 3px 0 0 var(--danger-fg); }
+.rv-table tr.rv-member td.rv-file { padding-left: var(--sp-4); }
+.rv-table tr.rv-last td { border-bottom: 2px solid var(--border-strong); }
+
+.rv-actions { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; }
+
+/* skeleton wrapper reuses shared .skeleton-* */
+.rv-table.skeleton-table td { border-bottom: 1px solid var(--border); }
+
+/* ---- pager ---- */
+.rv-pager {
+  display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; justify-content: flex-end;
+  padding: var(--sp-2) var(--sp-4); border-top: 1px solid var(--border);
+}
+.rv-pager .rv-total { margin-right: auto; font-size: var(--fs-sm); }
+.rv-page { font-variant-numeric: tabular-nums; }
+
+/* ---- execute panel ---- */
+section.card.rv-execute { border-left: 4px solid var(--accent); }
+.rv-execute-inner { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); align-items: center; justify-content: space-between; }
+.rv-execute-text { flex: 1 1 320px; min-width: 0; }
+.rv-execute-text h2 { margin-bottom: var(--sp-1); }
+.rv-execute-text p { margin: 0; }
+
+/* ---- dialog ---- */
+.rv-counts { margin: var(--sp-3) 0; padding-left: var(--sp-5); }
+.rv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); margin: var(--sp-3) 0; }
+.rv-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: var(--sp-2); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+}
+.rv-stat-value { font-size: var(--fs-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.rv-stat-label { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* ---- up to 1100 px: stacked card layout (the 9-column table needs ~975 px) ----
+   styles.css only stacks .table-cards below 640 px, so the same card styling is applied here
+   for the Review table up to 1100 px, scoped to .rv-table. */
+@media (max-width: 1099.98px) {
+  .rv-tablewrap { overflow: visible; max-height: none; }
+  .rv-table.table-cards, .rv-table.table-cards tbody, .rv-table.table-cards tr, .rv-table.table-cards td { display: block; }
+  .rv-table.table-cards { width: 100%; min-width: 0; }
+  .rv-table.table-cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rv-table.table-cards tr {
+    margin: 0 var(--sp-2) var(--sp-3); padding: var(--sp-2) var(--sp-3);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  }
+  .rv-table.table-cards td {
+    display: flex; gap: var(--sp-3); justify-content: space-between; align-items: center;
+    min-width: 0; max-width: 100%; border-bottom: 1px solid var(--border);
+  }
+  .rv-table.table-cards td:last-child { border-bottom: 0; }
+  .rv-table.table-cards td::before { content: attr(data-label); flex: 0 0 30%; font-weight: 600; color: var(--text-muted); }
+  .rv-table.table-cards tbody tr:hover td, .rv-table.table-cards tbody tr.row-selected td { background: transparent; }
+  .rv-table.table-cards tr.row-selected { background: var(--accent-soft); }
+  .rv-table.table-cards td.rv-guards, .rv-table.table-cards td.rv-file { min-width: 0; }
+  .rv-table.table-cards td.rv-guards { flex-wrap: wrap; justify-content: flex-end; }
+  .rv-table.table-cards td.rv-guards::before { flex: 0 0 30%; margin-right: auto; }
+  .rv-table td .rv-actions { justify-content: flex-end; }
+  .rv-bulk-filtered { margin-left: 0; }
+  .rv-table td.rv-file { max-width: none; min-width: 0; }
+  .rv-table td.rv-file > * { min-width: 0; }
+  .rv-table td.rv-file { flex-direction: column; align-items: stretch; }
+  .rv-table td.rv-file::before { flex: none; }
+  .rv-table input.rv-cat, .rv-table select.rv-act { max-width: 100%; }
+  .rv-destbox { flex: 1; justify-content: flex-end; min-width: 0; }
+  .rv-table input.rv-dest { min-width: 0; }
+  .rv-table tr.rv-group { background: var(--surface-2); }
+  .rv-table tr.rv-group td { display: block; }
+  .rv-table .rv-group td::before { display: none; }
+  .rv-table tr.rv-member { border-left: 3px solid var(--accent); }
+  .rv-table tr.rv-member td:first-child, .rv-table tr.rv-blocked td:first-child { box-shadow: none; }
+  .rv-table tr.rv-blocked { border-left: 3px solid var(--danger-fg); }
+  .rv-table tr.rv-approved { background: var(--ok-bg); }
+  .rv-table tr.rv-approved td, .rv-table tr.rv-last td { background: transparent; }
+  .rv-table tr.rv-member td.rv-file { padding-left: 0; }
+  .rv-table tr.rv-last { border-bottom: 2px solid var(--border-strong); }
+  .rv-table tr.rv-last td { border-bottom: 0; }
+  .rv-table tr.rv-last td:not(:last-child) { border-bottom: 1px solid var(--border); }
+}
+
+/* ---- narrow screens ---- */
+@media (max-width: 639.98px) {
+  .rv-table td.rv-file { max-width: none; min-width: 0; }
+  .rv-table tr { margin-left: var(--sp-2); margin-right: var(--sp-2); }
+  .rv-table td.rv-file { flex-direction: column; }
+  .rv-table td.rv-file::before { flex: none; }
+  .rv-table input.rv-cat, .rv-table select.rv-act { max-width: 100%; width: 100%; }
+  .rv-destbox { flex: 1; justify-content: flex-end; }
+  .rv-table tr.rv-group { background: var(--surface-2); }
+  .rv-table tr.rv-group td { display: block; }
+  .rv-table .rv-group td::before { display: none; }
+  .rv-table tr.rv-member { border-left: 3px solid var(--accent); }
+  .rv-table tr.rv-member td:first-child, .rv-table tr.rv-blocked td:first-child { box-shadow: none; }
+  .rv-table tr.rv-blocked { border-left: 3px solid var(--danger-fg); }
+  .rv-table tr.rv-approved { background: var(--ok-bg); }
+  .rv-table tr.rv-approved td, .rv-table tr.rv-last td { background: transparent; }
+  .rv-stats { grid-template-columns: 1fr; }
+  .rv-pager { justify-content: space-between; }
+  .rv-pager .rv-total { flex: 1 0 100%; }
+}
+
+/* ---- scan filter line (extension + age/date summary) ---- */
+.rv-scaninfo:empty { display: none; }
+.rv-scaninfo { margin-bottom: var(--sp-3); }
+.rv-scaninfo-line { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); align-items: baseline; margin: 0; font-size: var(--fs-sm); }
+.rv-scaninfo-label { font-weight: 600; color: var(--text-muted); }
+.rv-scaninfo-part { min-width: 0; overflow-wrap: anywhere; }
+.rv-scaninfo-left { color: var(--warn-fg); }
+
+/* ---- file dates inside the File cell (works in the card layout too) ---- */
+.rv-dates { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); font-size: var(--fs-sm); margin-top: var(--sp-1); }
+.rv-date { white-space: nowrap; }
