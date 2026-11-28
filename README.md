@@ -47,8 +47,8 @@ Classification is offline by default (rules based on file extensions). You can o
 ## Install and quick start
 
 ```powershell
-git clone <this repository>
-cd File-Sorter
+git clone https://github.com/hhalai007/ai-file-sorter.git
+cd ai-file-sorter
 py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 ```
@@ -115,7 +115,7 @@ Tests only use temporary directories and never touch real folders. The test in `
 ### Project layout
 
 ```
-File-Sorter/
+ai-file-sorter/
   README.md
   docs/USAGE.md                  user manual
   pyproject.toml
